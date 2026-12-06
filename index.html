@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0708">
+<title>Bahle.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0708'/%3E%3Cpath d='M12 46 L10 22 L24 34 L32 16 L40 34 L54 22 L52 46 Z' fill='%237a1326'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0b0708;
+    --ink: #140c0e;
+    --oxblood: #4a0d18;
+    --burgundy: #7a1326;
+    --wine: #a3213a;
+    --brown: #5b3a29;
+    --tan: #b98f6c;
+    --cream: #efe4d2;
+    --paper: #e9dcc6;
+    --serif: 'Bodoni Moda', 'Didot', Georgia, serif;
+    --mono: 'Courier Prime', 'Courier New', monospace;
+    --caps: 'Oswald', 'Arial Narrow', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--black);
+    color: var(--cream);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Film grain over everything */
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    opacity: .16;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+  .wrap { width: min(1080px, 100%); margin: 0 auto; padding: 0 20px; }
+  .eyebrow {
+    font-family: var(--caps);
+    font-size: 12px;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--tan);
+  }
+  h2 {
+    font-weight: 500;
+    font-style: italic;
+    font-size: clamp(38px, 8vw, 76px);
+    line-height: 1;
+    margin: 10px 0 14px;
+    letter-spacing: -.01em;
+  }
+  h2 em { color: var(--wine); }
+  .lede { color: #cbb9a3; max-width: 34em; margin: 0; }
+  section { padding: 84px 0; position: relative; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100svh;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 22px 0 30px;
+    background:
+      radial-gradient(120% 70% at 50% 108%, var(--oxblood) 0%, rgba(74,13,24,.35) 42%, transparent 70%),
+      var(--black);
+  }
+  .hero-top, .hero-bottom {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  }
+  .hero-mid { text-align: center; padding: 30px 0; }
+  .crown { width: clamp(84px, 16vw, 132px); display: block; margin: 0 auto -6px; }
+  .name {
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(96px, 27vw, 300px);
+    line-height: .86;
+    margin: 0;
+    letter-spacing: -.035em;
+    background: linear-gradient(180deg, var(--cream) 30%, var(--tan) 62%, var(--wine) 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    padding: 0 .08em .08em;
+  }
+  .billing {
+    font-family: var(--caps);
+    text-transform: uppercase;
+    letter-spacing: clamp(.12em, 1vw, .3em);
+    font-size: clamp(10px, 2.6vw, 14px);
+    color: var(--cream);
+    margin-top: 18px;
+  }
+  .billing span { color: var(--wine); margin: 0 .5em; }
+  .scroll { font-family: var(--mono); font-size: 13px; color: var(--tan); text-decoration: none; }
+  .scroll:hover { color: var(--cream); }
+
+  /* ---------- Marquee ---------- */
+  .marquee {
+    border-block: 1px solid rgba(239,228,210,.18);
+    background: var(--burgundy);
+    overflow: hidden; white-space: nowrap;
+    padding: 12px 0;
+  }
+  .marquee div {
+    display: inline-block;
+    font-family: var(--caps); text-transform: uppercase; letter-spacing: .28em; font-size: 13px;
+    animation: slide 38s linear infinite;
+  }
+  .marquee i { font-family: var(--serif); letter-spacing: 0; text-transform: none; font-size: 17px; margin: 0 1.2em; color: #f3c9b4; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* ---------- Evidence: paper objects ---------- */
+  .objects { display: grid; gap: 54px 34px; margin-top: 54px; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .objects { grid-template-columns: repeat(12, 1fr); align-items: start; } }
+  .objects > * { min-width: 0; }
+  @media (max-width: 500px) { .objects { padding: 0 8px; } .obj { --k: .45; } .ticket .stub { width: 58px; } .ticket .main { padding: 16px 14px 16px 20px; } }
+  .obj { position: relative; transform: rotate(calc(var(--r, 0deg) * var(--k, 1))); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .obj:hover { transform: rotate(0deg) translateY(-4px); }
+  .tag {
+    font-family: var(--mono); font-size: 12.5px; color: var(--tan);
+    margin: 14px 4px 0; transform: rotate(calc(var(--r, 0deg) * -1));
+  }
+  .tag b { color: var(--cream); font-weight: 700; }
+  .paper { background: var(--paper); color: #1b1112; box-shadow: 0 24px 50px -18px rgba(0,0,0,.9), 0 2px 0 rgba(255,255,255,.25) inset; }
+
+  /* A. Cinema ticket */
+  .ticket { --r: -2.5deg; display: flex; }
+  @media (min-width: 820px) { .o-ticket { grid-column: 1 / span 7; } }
+  .ticket .main { flex: 1; padding: 20px 22px; border-right: 2px dashed rgba(27,17,18,.45); }
+  .ticket .stub { width: 92px; padding: 16px 8px; display: grid; place-items: center; text-align: center; background: var(--burgundy); color: var(--cream); }
+  .ticket .stub span { writing-mode: vertical-rl; font-family: var(--caps); letter-spacing: .3em; text-transform: uppercase; font-size: 13px; }
+  .ticket small, .bib small, .placard small { font-family: var(--caps); text-transform: uppercase; letter-spacing: .26em; font-size: 10.5px; color: var(--brown); display: block; }
+  .ticket h3 { font-family: var(--caps); font-weight: 600; text-transform: uppercase; font-size: clamp(34px, 9vw, 68px); line-height: .95; margin: 6px 0 10px; letter-spacing: .02em; color: var(--burgundy); }
+  .ticket p { font-family: var(--mono); font-size: 14px; margin: 0; }
+  .ticket { -webkit-mask: radial-gradient(circle 11px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle 11px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat; }
+
+  /* B. Race bib */
+  .bib { --r: 3deg; padding: 16px 18px 20px; text-align: center; border-radius: 6px; background: #f4ecdc; }
+  @media (min-width: 820px) { .o-bib { grid-column: 8 / span 5; margin-top: 60px; } }
+  .bib::before, .bib::after { content: ''; position: absolute; top: 10px; width: 10px; height: 10px; border-radius: 50%; background: var(--black); }
+  .bib::before { left: 12px; } .bib::after { right: 12px; }
+  .bib .band { background: var(--black); color: var(--cream); font-family: var(--caps); letter-spacing: .3em; text-transform: uppercase; font-size: 13px; padding: 7px; margin: 10px 0 2px; }
+  .bib .num { font-family: var(--caps); font-weight: 600; font-size: clamp(96px, 20vw, 150px); line-height: 1; color: var(--burgundy); letter-spacing: .02em; }
+  .bib p { font-family: var(--mono); font-size: 14px; margin: 0; }
+
+  /* C. Certificate */
+  .cert { --r: -1.5deg; padding: 12px; background: #efe2c8; }
+  @media (min-width: 820px) { .o-cert { grid-column: 1 / span 6; } }
+  .cert .inner { border: 1px solid var(--brown); outline: 3px double var(--brown); outline-offset: -8px; padding: 34px 24px 28px; text-align: center; }
+  .cert small { font-family: var(--caps); letter-spacing: .34em; text-transform: uppercase; font-size: 11px; color: var(--brown); }
+  .cert h3 { font-style: italic; font-weight: 500; font-size: clamp(32px, 6.4vw, 46px); line-height: 1.05; margin: 8px 0 12px; color: var(--oxblood); }
+  .cert p { margin: 0 auto 10px; max-width: 24em; font-size: 16.5px; }
+  .cert .who { font-style: italic; font-size: 34px; color: var(--burgundy); border-bottom: 1px solid var(--brown); display: inline-block; padding: 0 26px 2px; margin: 2px 0 12px; }
+  .cert .seal { width: 74px; height: 74px; margin: 14px auto 0; border-radius: 50%; background: var(--burgundy); color: var(--cream); display: grid; place-items: center; font-family: var(--caps); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; line-height: 1.25; transform: rotate(-12deg); box-shadow: 0 0 0 3px #efe2c8, 0 0 0 4px var(--burgundy); }
+
+  /* D. Gallery wall label */
+  .placard { --r: 1.5deg; background: #f7f3ea; padding: 26px 26px 24px; max-width: 420px; }
+  @media (min-width: 820px) { .o-placard { grid-column: 8 / span 5; margin-top: 90px; } }
+  .placard h3 { font-family: var(--serif); font-weight: 700; font-size: 22px; margin: 0 0 2px; }
+  .placard .title { font-style: italic; font-size: 20px; margin: 0 0 12px; }
+  .placard p { font-size: 15px; margin: 0 0 12px; color: #33262a; }
+
+  /* E. Till receipt */
+  .receipt { --r: -2deg; background: #faf6ee; padding: 26px 22px 34px; font-family: var(--mono); font-size: 14.5px; max-width: 340px; margin: 0 auto;
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 100% repeat-x;
+            mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 100% repeat-x; }
+  @media (min-width: 820px) { .o-receipt { grid-column: 4 / span 6; } }
+  .receipt h3 { font-family: var(--mono); text-align: center; font-size: 18px; margin: 0; letter-spacing: .12em; }
+  .receipt .c { text-align: center; margin: 0; }
+  .receipt hr { border: 0; border-top: 1px dashed #1b1112; margin: 12px 0; }
+  .receipt .row { display: flex; justify-content: space-between; gap: 12px; }
+  .receipt .row.total { font-weight: 700; font-size: 16px; }
+
+  /* ---------- Field notes ---------- */
+  .notes { background: linear-gradient(180deg, var(--black), var(--ink) 30%, #1c0a0f); }
+  .facts { display: grid; gap: 14px; margin-top: 40px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 820px) { .facts { grid-template-columns: repeat(4, 1fr); } }
+  .fact { border: 1px solid rgba(239,228,210,.2); padding: 18px 16px 16px; min-height: 148px; display: flex; flex-direction: column; justify-content: space-between; transition: background .3s, border-color .3s; }
+  .fact:hover { background: rgba(122,19,38,.28); border-color: var(--wine); }
+  .fact .n { font-family: var(--mono); font-size: 12px; color: var(--tan); }
+  .fact .t { font-style: italic; font-size: clamp(24px, 5vw, 32px); line-height: 1.05; }
+  .fact .s { font-family: var(--mono); font-size: 12.5px; color: #cbb9a3; margin-top: 6px; }
+  .fact.fill { background: var(--burgundy); border-color: var(--burgundy); }
+  .fact.brown { background: var(--brown); border-color: var(--brown); }
+
+  .colour { margin-top: 14px; border: 1px solid rgba(239,228,210,.2); padding: 26px 20px; display: grid; gap: 22px; }
+  @media (min-width: 820px) { .colour { grid-template-columns: 1.1fr 1fr; align-items: center; padding: 34px; } }
+  .colour q { quotes: none; font-style: italic; font-size: clamp(26px, 5.4vw, 40px); line-height: 1.12; display: block; }
+  .colour q s { text-decoration: none; color: var(--tan); }
+  .colour .s { font-family: var(--mono); font-size: 13px; color: #cbb9a3; margin-top: 10px; }
+  .rail { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; border-top: 3px solid var(--tan); padding-top: 10px; }
+  .rail div { text-align: center; font-family: var(--mono); font-size: 10.5px; color: var(--tan); }
+  .rail div::before { content: ''; display: block; height: 78px; background: #000; border: 1px solid #2a2023; border-radius: 3px 3px 12px 12px; margin-bottom: 6px; }
+
+  /* ---------- Coming attractions ---------- */
+  .coming { text-align: center; background: var(--oxblood); }
+  .coming .lede { margin: 0 auto; color: #e2c9b6; }
+  .slots { list-style: none; padding: 0; margin: 40px auto 0; max-width: 620px; text-align: left; font-family: var(--mono); font-size: 15px; }
+  .slots li { display: flex; justify-content: space-between; gap: 14px; padding: 15px 2px; border-bottom: 1px dashed rgba(239,228,210,.35); }
+  .slots li span:last-child { color: #e9b7a3; white-space: nowrap; }
+  .slots .blank { flex: 1; border-bottom: 1px solid rgba(239,228,210,.55); margin: 0 4px 5px 10px; }
+
+  /* ---------- Pictures ---------- */
+  .pictures { background: linear-gradient(180deg, #1c0a0f, var(--black)); }
+  .pictures .lede + .lede { margin-top: 12px; color: var(--cream); }
+  .album { display: grid; gap: 30px 18px; grid-template-columns: repeat(2, 1fr); margin-top: 44px; }
+  @media (min-width: 820px) { .album { grid-template-columns: repeat(4, 1fr); gap: 40px 26px; } }
+  .polaroid { background: #f4ecdc; padding: 9px 9px 0; margin: 0; box-shadow: 0 20px 40px -16px #000; transform: rotate(var(--r, -1.5deg)); min-width: 0; }
+  .polaroid:nth-child(even) { --r: 1.8deg; }
+  .polaroid:nth-child(3n) { --r: -.6deg; }
+  .polaroid .pic { aspect-ratio: 1; width: 100%; display: block; object-fit: cover; background: #120a0c; }
+  .polaroid .pic.lost { display: grid; place-items: center; text-align: center; padding: 12px; border: 1px dashed rgba(239,228,210,.3); color: var(--tan); font-family: var(--mono); font-size: 12.5px; line-height: 1.4; }
+  .polaroid figcaption { font-family: var(--mono); font-size: 12.5px; color: #1b1112; padding: 10px 2px 12px; min-height: 44px; overflow-wrap: anywhere; }
+  .add-pics { margin-top: 40px; display: grid; gap: 12px; max-width: 520px; }
+  .add-pics input[type=text] { background: #120a0c; color: var(--cream); border: 1px solid rgba(239,228,210,.35); padding: 14px 16px; font-family: var(--serif); font-size: 17px; border-radius: 0; width: 100%; }
+  .add-pics input[type=text]:focus { outline: none; border-color: var(--wine); }
+  .add-pics input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .add-pics .pick { display: inline-block; text-align: center; cursor: pointer; font-family: var(--caps); text-transform: uppercase; letter-spacing: .26em; font-size: 14px; background: var(--cream); color: var(--black); padding: 16px 30px; transition: transform .2s; }
+  .add-pics .pick:hover { transform: translateY(-2px); }
+  .add-pics input[type=file]:focus-visible + .pick { outline: 2px solid var(--wine); outline-offset: 3px; }
+  .add-pics.busy .pick { opacity: .5; pointer-events: none; }
+
+  /* ---------- Letter ---------- */
+  .letter .sheet { background: var(--paper); color: #1b1112; max-width: 640px; margin: 0 auto; padding: 44px 30px 38px; transform: rotate(-.6deg); box-shadow: 0 30px 60px -20px #000; }
+  .letter .sheet p { font-size: clamp(19px, 3.6vw, 23px); line-height: 1.5; margin: 0 0 18px; }
+  .letter .sheet .hi { font-style: italic; font-size: clamp(34px, 7vw, 46px); color: var(--burgundy); margin-bottom: 20px; }
+  .letter .sheet .sign { font-style: italic; font-size: 30px; margin: 26px 0 0; color: var(--oxblood); }
+
+  /* ---------- Her space ---------- */
+  .yours { background: var(--black); }
+  form { max-width: 640px; margin: 38px auto 0; }
+  .kinds { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .kinds label { cursor: pointer; }
+  .kinds input { position: absolute; opacity: 0; }
+  .kinds span { display: inline-block; font-family: var(--caps); text-transform: uppercase; letter-spacing: .2em; font-size: 12px; padding: 10px 16px; border: 1px solid rgba(239,228,210,.35); color: var(--cream); }
+  .kinds input:checked + span { background: var(--cream); color: var(--black); border-color: var(--cream); }
+  .kinds input:focus-visible + span { outline: 2px solid var(--wine); outline-offset: 2px; }
+  textarea {
+    width: 100%; min-height: 220px; resize: vertical;
+    background: #120a0c; color: var(--cream);
+    border: 1px solid rgba(239,228,210,.35); border-radius: 0;
+    padding: 18px; font-family: var(--serif); font-size: 19px; line-height: 1.5;
+  }
+  textarea:focus { outline: none; border-color: var(--wine); box-shadow: 0 0 0 3px rgba(163,33,58,.3); }
+  textarea::placeholder { color: #7d6a62; font-style: italic; }
+  .send { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 14px; flex-wrap: wrap; }
+  .send small { font-family: var(--mono); font-size: 12.5px; color: var(--tan); max-width: 22em; }
+  button {
+    font-family: var(--caps); text-transform: uppercase; letter-spacing: .26em; font-size: 14px;
+    background: var(--burgundy); color: var(--cream); border: 0; padding: 16px 30px; cursor: pointer;
+    transition: background .2s, transform .2s;
+  }
+  button:hover { background: var(--wine); transform: translateY(-2px); }
+  button:disabled { opacity: .5; cursor: wait; transform: none; }
+  .status { font-family: var(--mono); font-size: 14px; margin-top: 16px; min-height: 1.5em; }
+  .status.ok { color: #d8c08f; } .status.bad { color: #ff9c9c; }
+
+  footer { padding: 34px 0 44px; text-align: center; font-family: var(--mono); font-size: 12.5px; color: #8c766c; border-top: 1px solid rgba(239,228,210,.12); }
+
+  /* Scroll reveal */
+  .rv { opacity: 0; translate: 0 26px; transition: opacity .9s ease, translate .9s cubic-bezier(.2,.8,.2,1); }
+  .rv.in { opacity: 1; translate: 0 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .rv { opacity: 1; translate: none; transition: none; }
+    .marquee div { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-top">
+    <span class="eyebrow">A small site for one person</span>
+    <span class="eyebrow">Cape Town</span>
+  </div>
+
+  <div class="wrap hero-mid">
+    <!-- A crown, with horns. Evil princess. -->
+    <svg class="crown" viewBox="0 0 132 84" fill="none" aria-hidden="true">
+      <path d="M22 70 L14 30 L42 48 L66 14 L90 48 L118 30 L110 70 Z" fill="#7a1326" stroke="#efe4d2" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M14 30 C4 24 3 12 9 4 C10 14 14 20 22 24" fill="#efe4d2"/>
+      <path d="M118 30 C128 24 129 12 123 4 C122 14 118 20 110 24" fill="#efe4d2"/>
+      <circle cx="66" cy="14" r="5" fill="#efe4d2"/>
+      <rect x="22" y="70" width="88" height="7" fill="#efe4d2"/>
+    </svg>
+    <h1 class="name">Bahle</h1>
+    <p class="billing">Evil princess <span>&#9670;</span> Starring you <span>&#9670;</span> Tolerating me</p>
+  </div>
+
+  <div class="wrap hero-bottom">
+    <a class="scroll" href="#evidence">scroll, princess &darr;</a>
+    <a class="scroll" href="#yours">or skip to your page &rarr;</a>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div>
+    Superman <i>&amp;</i> Bellville South <i>&amp;</i> Bree Street <i>&amp;</i> a random art gallery <i>&amp;</i> wine <i>&amp;</i> nachos <i>&amp;</i> my cooking (survived) <i>&amp;</i>
+    Superman <i>&amp;</i> Bellville South <i>&amp;</i> Bree Street <i>&amp;</i> a random art gallery <i>&amp;</i> wine <i>&amp;</i> nachos <i>&amp;</i> my cooking (survived) <i>&amp;</i>
+  </div>
+</div>
+
+<main>
+  <section id="evidence">
+    <div class="wrap">
+      <p class="eyebrow rv">Exhibits A to E</p>
+      <h2 class="rv">The <em>evidence.</em></h2>
+      <p class="lede rv">Things that happened. I kept the paperwork.</p>
+
+      <div class="objects">
+        <div class="o-ticket rv">
+          <div class="obj ticket paper">
+            <div class="main">
+              <small>Now showing &middot; Admit two</small>
+              <h3>Superman</h3>
+              <p>The film was fine. The company was the point.</p>
+            </div>
+            <div class="stub"><span>Exhibit A</span></div>
+          </div>
+          <p class="tag"><b>A.</b> We watched Superman.</p>
+        </div>
+
+        <div class="o-bib rv">
+          <div class="obj bib paper">
+            <small>Official entry &middot; two runners</small>
+            <div class="band">Bellville South</div>
+            <div class="num">02</div>
+            <p>Ran. Voluntarily. Together.</p>
+          </div>
+          <p class="tag"><b>B.</b> Running in Bellville South.</p>
+        </div>
+
+        <div class="o-cert rv">
+          <div class="obj cert paper">
+            <div class="inner">
+              <small>Certificate of survival</small>
+              <h3>This is to certify that</h3>
+              <div class="who">Bahle</div>
+              <p>ate food cooked by Elo, more than once, and lived.</p>
+              <p><i>I realise now how much you must have liked me, to survive my cooking.</i></p>
+              <div class="seal">Tolerated<br>with grace</div>
+            </div>
+          </div>
+          <p class="tag"><b>C.</b> You, tolerating my cooking.</p>
+        </div>
+
+        <div class="o-placard rv">
+          <div class="obj placard paper">
+            <small>Exhibit D</small>
+            <h3>Two people, Cape Town</h3>
+            <p class="title">Untitled (we were supposed to be running)</p>
+            <p>One run up and down Bree Street. One random art gallery, entered without a plan.</p>
+            <small>On loan from a very good day</small>
+          </div>
+          <p class="tag"><b>D.</b> Bree Street, then the gallery.</p>
+        </div>
+
+        <div class="o-receipt rv">
+          <div class="obj receipt paper">
+            <h3>THE MEXICAN SPOT</h3>
+            <p class="c">table for two</p>
+            <hr>
+            <div class="row"><span>Wine</span><span>yes</span></div>
+            <div class="row"><span>Other alcohol</span><span>also yes</span></div>
+            <div class="row"><span>Nachos</span><span>shared</span></div>
+            <hr>
+            <div class="row total"><span>TOTAL</span><span>worth it</span></div>
+            <hr>
+            <p class="c">thank you, come again</p>
+            <p class="c">(please)</p>
+          </div>
+          <p class="tag" style="text-align:center"><b>E.</b> Wine, drinks and nachos at the Mexican spot.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div class="wrap">
+      <p class="eyebrow rv">Field notes</p>
+      <h2 class="rv">Known facts about <em>the princess.</em></h2>
+      <p class="lede rv">Collected over time. Still accurate, I hope.</p>
+
+      <div class="facts">
+        <div class="fact fill rv"><span class="n">01</span><div><div class="t">Beyonc&eacute;</div><div class="s">non-negotiable</div></div></div>
+        <div class="fact rv"><span class="n">02</span><div><div class="t">Lana Del Rey</div><div class="s">for the other moods</div></div></div>
+        <div class="fact rv"><span class="n">03</span><div><div class="t">Church</div><div class="s">yes, the evil princess goes</div></div></div>
+        <div class="fact brown rv"><span class="n">04</span><div><div class="t">Avocado</div><div class="s">in this economy</div></div></div>
+        <div class="fact rv"><span class="n">05</span><div><div class="t">Gym</div><div class="s">stronger than me, probably</div></div></div>
+        <div class="fact fill rv"><span class="n">06</span><div><div class="t">Burgundy</div><div class="s">approved</div></div></div>
+        <div class="fact brown rv"><span class="n">07</span><div><div class="t">Brown</div><div class="s">also approved</div></div></div>
+        <div class="fact rv"><span class="n">08</span><div><div class="t">Me</div><div class="s">at some point. evidence above</div></div></div>
+      </div>
+
+      <div class="colour rv">
+        <div>
+          <span class="eyebrow">Open investigation</span>
+          <q>&ldquo;I wonder what your favourite colour is. Surely it can&rsquo;t be <s>bla&hellip;</s>&rdquo;</q>
+          <div class="s">It was black. It was always going to be black.</div>
+        </div>
+        <div class="rail" aria-label="Her wardrobe: seven black items, one for each day">
+          <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="coming">
+    <div class="wrap">
+      <p class="eyebrow rv">Coming attractions</p>
+      <h2 class="rv">Many more that <em style="color:var(--cream)">should have happened.</em></h2>
+      <p class="lede rv">This list is empty on purpose. I did not want to fill it in without you.</p>
+      <ul class="slots rv">
+        <li><span>01</span><span class="blank"></span><span>date: yours to pick</span></li>
+        <li><span>02</span><span class="blank"></span><span>date: yours to pick</span></li>
+        <li><span>03</span><span class="blank"></span><span>date: yours to pick</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pictures" id="pictures">
+    <div class="wrap">
+      <p class="eyebrow rv">Missing persons</p>
+      <h2 class="rv">The <em>pictures.</em></h2>
+      <p class="lede rv">The photos from La Parada are lost on my old phone. The photos from the nacho night are on your phone, and gone from mine.</p>
+      <p class="lede rv">Even if things do not work out the way I wish they would, I would like us to have a few pictures together to remember.</p>
+
+      <div class="album rv" id="album">
+        <figure class="polaroid"><div class="pic lost">La Parada.<br>Lost on my old phone.</div><figcaption>if you have any, put them here</figcaption></figure>
+        <figure class="polaroid"><div class="pic lost">Nacho night.<br>On your phone, not on mine.</div><figcaption>these ones are yours to add</figcaption></figure>
+      </div>
+
+      <form class="add-pics rv" id="pic-form" novalidate>
+        <label for="caption" class="eyebrow">Add pictures, from any day</label>
+        <input type="text" id="caption" maxlength="140" placeholder="A caption, if you want one">
+        <div>
+          <input type="file" id="pics" accept="image/*" multiple>
+          <label for="pics" class="pick">Choose pictures</label>
+        </div>
+        <p class="status" id="pic-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="letter">
+    <div class="wrap">
+      <div class="sheet rv">
+        <p class="hi">Bahle,</p>
+        <p>We lost sight of each other in April.</p>
+        <p>I miss my evil princess, and I hope you find your way back to me.</p>
+        <p>We can have the necessary conversations. But mostly, I just miss spending time with you.</p>
+        <p class="sign">Elo</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="yours" id="yours">
+    <div class="wrap">
+      <p class="eyebrow rv" style="text-align:center">Your page</p>
+      <h2 class="rv" style="text-align:center">Your <em>turn.</em></h2>
+      <p class="lede rv" style="margin:0 auto;text-align:center">Write anything. A line, an essay, an insult. Or something we should still do.</p>
+
+      <form id="note-form" class="rv" novalidate>
+        <div class="kinds">
+          <label><input type="radio" name="kind" value="note" checked><span>Something to say</span></label>
+          <label><input type="radio" name="kind" value="plan"><span>Something we should do</span></label>
+        </div>
+        <label for="body" class="eyebrow" style="display:block;margin-bottom:8px">From Bahle</label>
+        <textarea id="body" name="body" maxlength="5000" placeholder="Start anywhere..." required></textarea>
+        <div class="send">
+          <small>Only Elo can read what you send. It does not show on this site.</small>
+          <button type="submit" id="send-btn">Send it</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Made for one person. No pressure, no deadline.</div>
+</footer>
+
+<script>
+  // Same Supabase project as hey-uviwe. The anon key is public by design; the table only accepts inserts.
+  const SUPABASE_URL = 'https://afcretnuqilwhzxijssx.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFmY3JldG51cWlsd2h6eGlqc3N4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTU0MjMyMDYsImV4cCI6MjA3MDk5OTIwNn0.7GXsrkTQSCbeM7GhYYzD4y9ddjaqAejb_3i9QOaFimk';
+
+  // Fade things in as they scroll into view.
+  const seen = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.rv').forEach((el) => seen.observe(el));
+
+  // ---- Pictures: a shared album. Files go to the bahle-photos bucket, one row per picture in bahle_photos. ----
+  const API_HEADERS = { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY };
+  const BUCKET_URL = SUPABASE_URL + '/storage/v1/object/public/bahle-photos/';
+  const album = document.getElementById('album');
+  const picForm = document.getElementById('pic-form');
+  const picStatus = document.getElementById('pic-status');
+
+  function addPolaroid(photo, first) {
+    if (!String(photo.media_url).startsWith(BUCKET_URL)) return; // only show files from our own bucket
+    const fig = document.createElement('figure');
+    fig.className = 'polaroid';
+    const img = document.createElement('img');
+    img.className = 'pic'; img.loading = 'lazy'; img.alt = photo.caption || 'A picture of us';
+    img.src = photo.media_url;
+    const cap = document.createElement('figcaption');
+    cap.textContent = photo.caption || '';
+    fig.append(img, cap);
+    if (first) album.prepend(fig); else album.append(fig);
+  }
+
+  async function loadAlbum() {
+    try {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/bahle_photos?select=media_url,caption&order=created_at.asc', { headers: API_HEADERS });
+      if (!res.ok) return;
+      (await res.json()).forEach((p) => addPolaroid(p, true)); // oldest first, each new one goes in front
+    } catch (_) {}
+  }
+  loadAlbum();
+
+  // Shrink a photo in the browser (longest side 1600px) so uploads are quick on mobile data.
+  async function shrink(file) {
+    const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('no blob'))), 'image/jpeg', 0.85));
+  }
+
+  document.getElementById('pics').addEventListener('change', async (event) => {
+    const files = Array.from(event.target.files || []);
+    if (!files.length) return;
+    const caption = document.getElementById('caption').value.trim();
+    picForm.classList.add('busy');
+    let done = 0, failed = 0;
+    for (const file of files) {
+      picStatus.className = 'status';
+      picStatus.textContent = 'Adding picture ' + (done + failed + 1) + ' of ' + files.length + '...';
+      try {
+        const blob = await shrink(file);
+        const name = crypto.randomUUID() + '.jpg';
+        const up = await fetch(SUPABASE_URL + '/storage/v1/object/bahle-photos/' + name, {
+          method: 'POST', headers: { ...API_HEADERS, 'Content-Type': 'image/jpeg' }, body: blob,
+        });
+        if (!up.ok) throw new Error('upload ' + up.status);
+        const row = { media_url: BUCKET_URL + name, caption: caption || null };
+        const ins = await fetch(SUPABASE_URL + '/rest/v1/bahle_photos', {
+          method: 'POST', headers: { ...API_HEADERS, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row),
+        });
+        if (!ins.ok) throw new Error('save ' + ins.status);
+        addPolaroid(row, true);
+        done++;
+      } catch (err) { failed++; }
+    }
+    event.target.value = '';
+    picForm.classList.remove('busy');
+    if (done) document.getElementById('caption').value = '';
+    picStatus.className = 'status ' + (failed ? 'bad' : 'ok');
+    picStatus.textContent = failed
+      ? done + ' added, ' + failed + ' did not go through. Try those again.'
+      : (done === 1 ? 'Picture added.' : done + ' pictures added.');
+  });
+
+  const form = document.getElementById('note-form');
+  const status = document.getElementById('status');
+  const button = document.getElementById('send-btn');
+  const DRAFT_KEY = 'bahle-draft';
+
+  // Keep her draft on her phone so a closed tab does not lose it.
+  try { form.body.value = localStorage.getItem(DRAFT_KEY) || ''; } catch (_) {}
+  form.body.addEventListener('input', () => { try { localStorage.setItem(DRAFT_KEY, form.body.value); } catch (_) {} });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const body = form.body.value.trim();
+    if (!body) { status.className = 'status bad'; status.textContent = 'It is empty. Even one word counts.'; return; }
+    button.disabled = true;
+    status.className = 'status'; status.textContent = 'Sending...';
+    try {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/bahle_notes', {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: 'Bearer ' + SUPABASE_ANON_KEY,
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal', // the table is write-only, so do not ask for the row back
+        },
+        body: JSON.stringify({ kind: form.kind.value, body }),
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      form.body.value = '';
+      try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+      status.className = 'status ok';
+      status.textContent = 'Sent. He has it. You can write again whenever you like.';
+    } catch (err) {
+      status.className = 'status bad';
+      status.textContent = 'That did not send. Your words are still here, try again in a moment.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
