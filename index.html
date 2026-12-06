@@ -178,6 +178,10 @@
   .slots svg { width: 24px; color: var(--cherry); flex: none; margin-bottom: 4px; }
   .slots .blank { flex: 1; border-bottom: 3px dotted var(--hot); margin-bottom: 7px; }
   .slots li span:last-child { color: var(--hot); white-space: nowrap; }
+  .slots .sworn { align-items: center; border-bottom: 3px dotted var(--hot); padding-bottom: 18px; }
+  .slots .what { flex: 1; font-family: var(--fat); font-weight: 400; font-size: clamp(26px, 6vw, 36px); line-height: 1; color: var(--cream); }
+  .slots .what small { display: block; font-family: var(--hand); font-weight: 700; font-size: 19px; line-height: 1.15; color: var(--pink); margin-top: 6px; }
+  .slots li .stamp { flex: none; font-family: var(--fat); font-size: 15px; line-height: 1.05; text-align: center; color: var(--cherry); background: var(--cream); border: 3px double var(--cherry); border-radius: 10px; padding: 7px 10px; rotate: -9deg; white-space: normal; }
   .wrap-rel { position: relative; }
   .coming .bow { color: var(--hot); width: 120px; top: -42px; }
 
@@ -561,9 +565,9 @@
       <div class="panel scallop">
         <p class="whisper">coming attractions</p>
         <h2>Many more that should have happened</h2>
-        <p class="lede">This list is empty on purpose. I did not want to fill it in without you.</p>
+        <p class="lede">One is already on the record. The rest is empty on purpose: I did not want to fill it in without you.</p>
         <ul class="slots">
-          <li><svg class="i" viewBox="0 0 80 76"><use href="#heart"/></svg><span class="blank"></span><span>date: yours to pick</span></li>
+          <li class="sworn"><svg class="i" viewBox="0 0 80 76"><use href="#heart"/></svg><span class="what">Dune 3, together<small>you pinky promised. we all know that is legally binding.</small></span><span class="stamp">pinky<br>promised</span></li>
           <li><svg class="i" viewBox="0 0 80 76"><use href="#heart"/></svg><span class="blank"></span><span>date: yours to pick</span></li>
           <li><svg class="i" viewBox="0 0 80 76"><use href="#heart"/></svg><span class="blank"></span><span>date: yours to pick</span></li>
         </ul>
